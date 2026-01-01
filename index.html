@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanss’Empire - La Beauté au Rendez-vous</title>
+    <style>
+        /* Couleurs prioritaires : Vert, Jaune or, Blanc, Noir */
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-yellow: #FFD700;
+            --accent-white: #FFFFFF;
+            --dark-black: #000000;
+            --light-gray: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--accent-white);
+            color: var(--dark-black);
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(45deg, var(--primary-green), var(--secondary-yellow));
+            color: var(--accent-white);
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            margin-top: 80px;
+            background-color: var(--dark-black);
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--accent-white);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-yellow);
+        }
+
+        .section {
+            display: none;
+            padding: 50px 20px;
+            min-height: 100vh;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--accent-white);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+        }
+
+        .team-member, .product {
+            background-color: var(--light-gray);
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .gallery img {
+            width: 100%;
+            max-width: 300px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid var(--primary-green);
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: var(--primary-green);
+            color: var(--accent-white);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-yellow);
+            color: var(--dark-black);
+        }
+
+        .boutique {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .product {
+            width: 300px;
+        }
+
+        .footer {
+            background-color: var(--dark-black);
+            color: var(--accent-white);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .footer a {
+            color: var(--secondary-yellow);
+            margin: 0 10px;
+        }
+
+        /* Animations futuristes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .magic-animal {
+            position: absolute;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .magic-animal:nth-child(1) { top: 20%; left: 10%; }
+        .magic-animal:nth-child(2) { top: 50%; right: 10%; }
+        .magic-animal:nth-child(3) { bottom: 20%; left: 20%; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1.2em; }
+            nav a { display: block; margin: 10px 0; }
+            .boutique { flex-direction: column; align-items: center; }
+        }
+
+        /* Auth modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--accent-white);
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        /* PDG page */
+        .pdg {
+            background: linear-gradient(45deg, var(--primary-green), var(--secondary-yellow));
+            color: var(--accent-white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .pdg img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <audio id="background-music" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+    <audio id="click-sound">
+        <source src="https://www.soundjay.com/button/sounds/button-3.wav" type="audio/wav">
+    </audio>
+
+    <header>
+        <h1>Vanss’Empire</h1>
+        <p>La Beauté au Rendez-vous</p>
+    </header>
+
+    <nav>
+        <a href="#" onclick="showSection('accueil')">Accueil</a>
+        <a href="#" onclick="showSection('equipe')">Équipe</a>
+        <a href="#" onclick="showSection('horaires')">Horaires</a>
+        <a href="#" onclick="showSection('historique')">Historique</a>
+        <a href="#" onclick="showSection('boutique')">Boutique</a>
+        <a href="#" onclick="showSection('galerie')">Galerie</a>
+        <a href="#" onclick="showSection('contact')">Contact</a>
+        <a href="#" onclick="showSection('conditions')">Conditions</a>
+        <a href="#" onclick="showSection('confidentialite')">Confidentialité</a>
+        <a href="#" onclick="showSection('pdg')">PDG</a>
+        <a href="#" onclick="showAuth()">Connexion</a>
+    </nav>
+
+    <div id="accueil" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Bienvenue chez Vanss’Empire</h1>
+                <p>Salon de coiffure moderne et futuriste pour femmes, où la magie rencontre la beauté. Découvrez nos services innovants inspirés par des animaux magiques.</p>
+                <button onclick="playSound()">Découvrir nos services</button>
+            </div>
+        </div>
+        <div class="magic-animal">🦄</div>
+        <div class="magic-animal">🐉</div>
+        <div class="magic-animal">🦋</div>
+    </div>
+
+    <div id="equipe" class="section">
+        <h2>Notre Équipe</h2>
+        <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Coiffeuse">
+            <h3>Marie Dupont</h3>
+            <p>Spécialiste en coupes modernes et colorations futuristes, inspirée par les licornes magiques.</p>
+        </div>
+        <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Styliste">
+            <h3>Jean-Pierre Martin</h3>
+            <p>Expert en soins capillaires, utilisant des techniques innovantes pour une beauté éclatante.</p>
+        </div>
+        <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Maquilleuse">
+            <h3>Sophie Leroy</h3>
+            <p>Maquilleuse artistique, créant des looks inspirés par les dragons mystiques.</p>
+        </div>
+    </div>
+
+    <div id="horaires" class="section">
+        <h2>Horaires d'Ouverture</h2>
+        <p>Lundi - Vendredi : 9h - 18h</p>
+        <p>Samedi : 8h - 16h</p>
+        <p>Dimanche : Fermé</p>
+    </div>
+
+    <div id="historique" class="section">
+        <h2>Historique de Vanss’Empire</h2>
+        <p>Fondé en 2020 par une visionnaire passionnée de la beauté, Vanss’Empire est né de l'idée d'allier technologie futuriste et éléments magiques pour redéfinir l'expérience de coiffure féminine. Inspiré par des animaux légendaires comme les licornes et les dragons, notre salon offre des services uniques qui transcendent le temps et l'espace. Depuis nos débuts, nous avons conquis le cœur de milliers de clientes, en combinant expertise professionnelle et créativité infinie.</p>
+    </div>
+
+    <div id="boutique" class="section">
+        <h2>Boutique en Ligne</h2>
+        <div class="boutique">
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Shampoo">
+                <h3>Shampoo Magique à la Licorne</h3>
+                <p>Shampoo nourrissant avec extraits magiques pour cheveux brillants. Prix : 5000 FCFA</p>
+                <button onclick="alert('Paiement via Orange Money ou MTN Money au 691-66-95-01')">Acheter</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sérum">
+                <h3>Sérum Réparateur Dragon</h3>
+                <p>Sérum anti-frisottis inspiré par la force des dragons. Prix : 7000 FCFA</p>
+                <button onclick="alert('Paiement via Orange Money ou MTN Money au 691-66-95-01')">Acheter</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1580870069867-74c57ee1bb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Accessoire">
+                <h3>Peigne Magique Papillon</h3>
+                <p>Peigne ergonomique pour un coiffage facile et stylé. Prix : 3000 FCFA</p>
+                <button onclick="alert('Paiement via Orange Money ou MTN Money au 691-66-95-01')">Acheter</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="galerie" class="section">
+        <h2>Galerie</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Coiffure moderne">
+            <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Coiffure futuriste">
+            <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Beauté magique">
+            <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Styliste au travail">
+        </div>
+    </div>
+
+    <div id="contact" class="section">
+        <h2>Contact</h2>
+        <form>
+            <input type="text" placeholder="Nom" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message"></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+        <p>Localisation : Centre-ville, Yaoundé, Cameroun</p>
+    </div>
+
+    <div id="conditions" class="section">
+        <h2>Conditions d’Utilisation</h2>
+        <p>En utilisant le site web de Vanss’Empire, vous acceptez nos conditions. Tous les services sont réservés aux femmes majeures. Les paiements se font exclusivement via Orange Money ou MTN Money. Nous nous réservons le droit de modifier ces conditions à tout moment.</p>
+    </div>
+
+    <div id="confidentialite" class="section">
+        <h2>Politique de Confidentialité</h2>
+        <p>Chez Vanss’Empire, votre confidentialité est primordiale. Nous collectons uniquement les informations nécessaires pour nos services (nom, email pour contact). Aucune donnée n'est partagée sans consentement. Pour les paiements, contactez directement le numéro fourni.</p>
+    </div>
+
+    <div id="pdg" class="section">
+        <div class="pdg">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="PDG">
+            <h2>Présentation du PDG</h2>
+            <p>Vanss, fondateur et PDG de Vanss’Empire, est un innovateur visionnaire qui a révolutionné l'industrie de la coiffure en intégrant des éléments futuristes et magiques. Passionné par l'art et la technologie, il inspire notre équipe à créer des expériences uniques pour nos clientes, faisant de Vanss’Empire un leader dans le domaine de la beauté moderne.</p>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <h2>Connexion</h2>
+            <input type="text" placeholder="Utilisateur" id="username">
+            <input type="password" placeholder="Mot de passe" id="password">
+            <button onclick="login()">Se connecter</button>
+            <button onclick="closeModal()">Fermer</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Vanss’Empire. Tous droits réservés.</p>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+    </footer>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            playSound();
+        }
+
+        function showAuth() {
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('auth-modal').style.display = 'none';
+        }
+
+        function login() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if (user && pass) {
+                alert('Connecté !');
+                closeModal();
+            } else {
+                alert('Erreur');
+            }
+        }
+
+        function playSound() {
+            document.getElementById('click-sound').play();
+        }
+
+        // Musique arrière-plan
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('background-music').play();
+        });
+
+        // Notification pop-up
+        window.onload = () => {
+            setTimeout(() => {
+                alert('Bienvenue ! Acceptez les conditions.');
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
